@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function AboutPage() {
   return (
     <>
-      <section className="relative h-[614px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[400px] md:h-[614px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-inverse-surface/40 z-10" />
         <img
           alt="Temple courtyard background"

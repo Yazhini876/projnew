@@ -47,24 +47,25 @@ export default function AllDasakamsPage() {
               search
             </span>
             <input
-              className="w-full pl-12 pr-4 py-3 bg-surface rounded-full border-outline-variant focus:border-secondary-container focus:ring-secondary-container font-body-md text-on-surface"
-              placeholder="Search UI preview for future filtering..."
+              className="w-full pl-12 pr-4 py-3 bg-surface rounded-full border border-outline-variant font-body-md text-on-surface placeholder:text-outline read-only:opacity-70"
+              placeholder="Search coming soon..."
               type="text"
+              readOnly
             />
           </div>
           <div className="flex gap-stack-sm overflow-x-auto pb-2 md:pb-0 w-full md:w-auto">
-            <button className="whitespace-nowrap px-6 py-2 rounded-full bg-inverse-surface text-on-primary font-label-sm">
+            <span className="whitespace-nowrap px-4 py-1.5 md:px-6 md:py-2 rounded-full bg-inverse-surface text-on-primary font-label-sm text-sm">
               All Dasakams
-            </button>
-            <button className="whitespace-nowrap px-6 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors font-label-sm">
+            </span>
+            <span className="whitespace-nowrap px-4 py-1.5 md:px-6 md:py-2 rounded-full border border-outline-variant font-label-sm text-sm opacity-60">
               Early chapters
-            </button>
-            <button className="whitespace-nowrap px-6 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors font-label-sm">
+            </span>
+            <span className="whitespace-nowrap px-4 py-1.5 md:px-6 md:py-2 rounded-full border border-outline-variant font-label-sm text-sm opacity-60">
               Devotion themes
-            </button>
-            <button className="whitespace-nowrap px-6 py-2 rounded-full border border-outline-variant hover:bg-surface-variant transition-colors font-label-sm">
+            </span>
+            <span className="whitespace-nowrap px-4 py-1.5 md:px-6 md:py-2 rounded-full border border-outline-variant font-label-sm text-sm opacity-60">
               Krishna leela
-            </button>
+            </span>
           </div>
         </div>
       </section>

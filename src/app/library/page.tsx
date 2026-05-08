@@ -28,35 +28,39 @@ export default function LibraryPage() {
             Explore guided recitation material, devotional texts, and chapter-wise
             study journeys built for regular practice.
           </p>
-          <div className="max-w-xl mx-auto relative group">
+          <div className="max-w-xl mx-auto relative">
             <input
-              className="w-full bg-surface-container-lowest border-none rounded-full py-4 px-12 text-on-surface shadow-xl focus:ring-2 focus:ring-secondary-fixed transition-all"
-              placeholder="Search UI preview for future filtering..."
+              className="w-full bg-surface-container-lowest border-none rounded-full py-4 px-12 text-on-surface shadow-xl focus-visible:ring-2 focus-visible:ring-secondary-fixed transition-all placeholder:text-outline"
+              placeholder="Search shlokas (coming soon)..."
               type="text"
+              readOnly
             />
             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">
               search
             </span>
-            <button className="absolute right-2 top-1/2 -translate-y-1/2 bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-sm hover:brightness-110 transition-all">
-              Search
-            </button>
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] text-outline uppercase tracking-wider">
+              Preview
+            </span>
           </div>
+          <p className="mt-4 text-sm text-on-primary/60 max-w-md mx-auto">
+            Search and filtering are being built. Browse the catalog below or visit the available detail pages directly.
+          </p>
         </div>
       </section>
 
       <section className="bg-surface-container-low py-stack-md">
         <div className="max-w-container-max mx-auto px-gutter flex flex-wrap gap-stack-sm justify-center">
           {categories.map((category, index) => (
-            <button
+            <span
               key={category}
               className={
                 index === 0
-                  ? "px-6 py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm shadow-sm"
-                  : "px-6 py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm hover:bg-secondary-container transition-colors"
+                  ? "inline-block px-4 py-1.5 md:px-6 md:py-2 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm shadow-sm"
+                  : "inline-block px-4 py-1.5 md:px-6 md:py-2 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm opacity-70"
               }
             >
               {category}
-            </button>
+            </span>
           ))}
         </div>
       </section>

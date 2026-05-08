@@ -19,6 +19,10 @@
 ## Confirmed Architecture Decisions
 
 - Keep using Next.js App Router.
+- Default local run scripts should favor lower RAM usage over fastest possible bundling:
+  - `npm run dev` uses webpack plus a `1536 MB` Node heap cap.
+  - `npm run build` uses webpack plus a `2048 MB` Node heap cap.
+  - Turbopack remains available only through opt-in `dev:turbo` and `build:turbo` scripts.
 - Keep Cloudflare R2 for PDFs and downloadable study assets when file delivery is wired.
 - Use YouTube embeds for teaching videos instead of self-hosted media.
 - Avoid adding auth unless product scope changes significantly.
@@ -48,6 +52,7 @@
 - Shared display components added:
   - [src/components/ShlokaCard.tsx](/D:/Projects/extras/stotradhwani/src/components/ShlokaCard.tsx)
   - [src/components/ClassCard.tsx](/D:/Projects/extras/stotradhwani/src/components/ClassCard.tsx)
+  - [src/components/MobileMenu.tsx](/D:/Projects/extras/stotradhwani/src/components/MobileMenu.tsx)
 
 ## Cleanup Decisions
 
@@ -72,9 +77,8 @@
 
 ## Known Gaps
 
-- Contact form is still static and does not submit anywhere.
-- Join Class form is still static and does not submit anywhere.
-- Library search/filter UI is still presentational only.
+- Forms still do not submit to a backend; they now have client-side validation and success feedback but no actual email/API delivery.
+- Library search/filter UI is still presentational only (inputs disabled, chips non-interactive).
 - Real YouTube embeds are not implemented yet.
 - R2-backed PDF links are not implemented yet.
 - Several library entries still intentionally show `Coming Soon` and do not have detail pages yet.
@@ -83,6 +87,7 @@
 
 - `npm run lint` passes.
 - `npm run build` passes.
+- Verified again after switching default scripts to webpack with capped Node heap sizes.
 
 ## Existing Documentation
 
@@ -103,6 +108,24 @@
 4. Add R2 integration for Narayaneeyam and future shloka PDFs.
 5. Expand the content model so more shlokas have dedicated detail pages instead of `Coming Soon`.
 
+## UI/UX Audit Patch Summary
+
+Completed a senior-level UI/UX audit focusing on mobile responsiveness, honest UI, and accessibility.
+
+Key changes:
+- Added `MobileMenu` drawer with active route highlighting, aria attributes, and body scroll lock.
+- Integrated mobile menu into `Navbar` and tightened mobile header layout.
+- Improved `globals.css` with responsive `clamp()` typography, mobile spacing tokens, and `focus-visible` form styles.
+- Made homepage hero height responsive; softened dead `WATCH VIDEOS` CTA; removed hover/fake affordances from non-interactive cards and deity categories; added `Coming Soon` badges where appropriate.
+- Made library search/filter honest: disabled input, inactive filter chips, explanatory note.
+- Rewrote `ShlokaCard` with larger tap target (entire card is a `Link` when `href` exists) and conditional hover states.
+- Rewrote `contact` and `join` forms as client components with validation, error states, success banners, and calmer copy.
+- Made map placeholder and dead PDF/video buttons visually honest across detail pages.
+- Updated `Footer` social icons with `aria-label`s, `min-w-[44px] min-h-[44px]` tap targets, and `focus-visible` rings.
+- Added `focus-visible:ring` to quick links and contact links in footer.
+- Verified `npm run lint` and `npm run build` pass cleanly.
+
 ## Last Updated
 
-- Updated after the cleanup/refactor pass that removed dead scaffold files, added shared content modules, introduced `/classes`, and verified lint/build.
+- Updated after UI/UX audit patch: mobile navigation, honest UI for dead affordances, form validation, accessibility improvements, and responsive typography/spacing.
+- Updated after runtime hardening: default `dev` and `build` scripts now cap Node memory and use webpack to reduce RAM spikes on reruns.

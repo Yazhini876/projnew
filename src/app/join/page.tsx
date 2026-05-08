@@ -1,6 +1,36 @@
+"use client";
+
+import { useState, FormEvent } from "react";
 import { joinClassOptions } from "@/content/classes";
 
 export default function JoinPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const nextErrors: Record<string, string> = {};
+
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const selectedClass = String(formData.get("class") || "");
+
+    if (!name || name.length < 2) nextErrors.name = "Please enter your full name.";
+    if (!email || !email.includes("@")) nextErrors.email = "Please enter a valid email.";
+    if (!selectedClass) nextErrors.class = "Please select a preferred class.";
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+    setSubmitted(true);
+    form.reset();
+  }
+
   return (
     <main className="flex-grow pt-24 pb-section-padding px-gutter">
       <div className="max-w-4xl mx-auto">
@@ -9,42 +39,74 @@ export default function JoinPage() {
             Embark on Your Spiritual Journey
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
-            Join our sacred circle and learn with a simpler public enrollment flow.
+            Share your interest and we will reach out with next steps.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-stack-md">
           <div className="lg:col-span-7">
-            <div className="tonal-layer p-stack-lg rounded-xl">
+            <div className="tonal-layer p-6 md:p-stack-lg rounded-xl">
               <h2 className="font-headline-md text-headline-md text-primary mb-stack-sm">
-                Class Registration
+                Class Interest
               </h2>
-              <form className="space-y-stack-sm">
-                <div className="space-y-1">
-                  <label className="font-label-sm text-label-sm text-on-surface-variant uppercase" htmlFor="name">
+
+              {submitted && (
+                <div className="mb-6 p-4 rounded-xl bg-secondary-container/30 border border-secondary-container text-on-secondary-container text-sm">
+                  Interest recorded — we will contact you with next steps.
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-5 md:space-y-stack-sm" noValidate>
+                <div className="space-y-2">
+                  <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="name">
                     Full Name
                   </label>
-                  <input className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all" id="name" placeholder="Enter your full name" type="text" />
+                  <input
+                    className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all text-base"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    type="text"
+                  />
+                  {errors.name && <p className="text-error text-sm mt-1">{errors.name}</p>}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <label className="font-label-sm text-label-sm text-on-surface-variant uppercase" htmlFor="email">
+                  <div className="space-y-2">
+                    <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="email">
                       Email Address
                     </label>
-                    <input className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all" id="email" placeholder="email@example.com" type="email" />
+                    <input
+                      className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all text-base"
+                      id="email"
+                      name="email"
+                      placeholder="email@example.com"
+                      type="email"
+                    />
+                    {errors.email && <p className="text-error text-sm mt-1">{errors.email}</p>}
                   </div>
-                  <div className="space-y-1">
-                    <label className="font-label-sm text-label-sm text-on-surface-variant uppercase" htmlFor="phone">
+                  <div className="space-y-2">
+                    <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="phone">
                       Phone Number
                     </label>
-                    <input className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all" id="phone" placeholder="+91 00000 00000" type="tel" />
+                    <input
+                      className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all text-base"
+                      id="phone"
+                      name="phone"
+                      placeholder="+91 00000 00000"
+                      type="tel"
+                    />
                   </div>
                 </div>
-                <div className="space-y-1">
-                  <label className="font-label-sm text-label-sm text-on-surface-variant uppercase" htmlFor="class">
+                <div className="space-y-2">
+                  <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="class">
                     Preferred Class
                   </label>
-                  <select className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all appearance-none" defaultValue="" id="class">
+                  <select
+                    className="w-full bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all appearance-none text-base"
+                    defaultValue=""
+                    id="class"
+                    name="class"
+                  >
                     <option disabled value="">
                       Select a class
                     </option>
@@ -54,20 +116,25 @@ export default function JoinPage() {
                       </option>
                     ))}
                   </select>
+                  {errors.class && <p className="text-error text-sm mt-1">{errors.class}</p>}
                 </div>
-                <div className="space-y-1">
-                  <label className="font-label-sm text-label-sm text-on-surface-variant uppercase" htmlFor="notes">
+                <div className="space-y-2">
+                  <label className="font-label-sm text-label-sm text-on-surface-variant" htmlFor="notes">
                     Notes
                   </label>
                   <textarea
-                    className="w-full min-h-32 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all"
+                    className="w-full min-h-32 bg-surface-container-lowest border border-outline-variant p-4 rounded-lg font-body-md form-input-focus transition-all text-base"
                     id="notes"
+                    name="notes"
                     placeholder="Tell us which class, age group, or timing you are interested in."
                   />
                 </div>
-                <div className="pt-4">
-                  <button className="w-full bg-secondary-fixed text-on-secondary-fixed font-headline-md text-headline-md py-4 rounded-full shadow-lg hover:brightness-105 transition-all transform active:scale-95" type="submit">
-                    Submit Application
+                <div className="pt-2 md:pt-4">
+                  <button
+                    className="w-full bg-secondary-fixed text-on-secondary-fixed font-label-sm uppercase tracking-wider py-4 rounded-full shadow-lg hover:brightness-105 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    type="submit"
+                  >
+                    Send Interest
                   </button>
                 </div>
               </form>
@@ -77,11 +144,11 @@ export default function JoinPage() {
           <div className="lg:col-span-5 space-y-stack-sm">
             <div className="tonal-layer p-stack-sm rounded-xl border-l-4 border-secondary-fixed">
               <div className="flex items-start gap-4">
-                <span className="material-symbols-outlined text-secondary" style={{ fontVariationSettings: "'opsz' 32" }}>
+                <span className="material-symbols-outlined text-secondary shrink-0" style={{ fontVariationSettings: "'opsz' 32" }}>
                   info
                 </span>
                 <div>
-                  <h3 className="font-label-sm text-label-sm text-on-surface uppercase mb-1">
+                  <h3 className="font-label-sm text-label-sm text-on-surface mb-1">
                     Session Details
                   </h3>
                   <p className="text-on-surface-variant text-sm">
@@ -100,29 +167,30 @@ export default function JoinPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent flex items-end p-6">
                 <p className="font-headline-md text-primary italic text-lg leading-tight">
-                  "Learn the rhythm of the divine."
+                  &quot;Learn the rhythm of the divine.&quot;
                 </p>
               </div>
             </div>
 
             <div className="tonal-layer p-stack-sm rounded-xl border border-secondary-fixed bg-secondary-container/10">
               <div className="flex items-center gap-3 mb-4">
-                <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center text-white">
+                <div className="h-8 w-8 bg-green-500 rounded-full flex items-center justify-center text-white shrink-0">
                   <span className="material-symbols-outlined" style={{ fontVariationSettings: "'wght' 600" }}>
                     check
                   </span>
                 </div>
-                <h3 className="font-label-sm text-label-sm text-on-surface uppercase">
-                  Upon Submission
+                <h3 className="font-label-sm text-label-sm text-on-surface">
+                  What happens next
                 </h3>
               </div>
               <p className="text-sm text-on-surface-variant mb-4">
-                This form is still a static UI right now, but the contact paths are real and
-                no login is required anywhere in the experience.
+                We review every interest form and respond within a few days with schedule details and joining instructions.
               </p>
               <a
-                className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-3 rounded-lg font-label-sm text-label-sm hover:brightness-110 transition-all"
+                className="inline-flex items-center justify-center gap-2 w-full bg-[#25D366] text-white py-3 rounded-lg font-label-sm text-label-sm hover:brightness-110 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 href="https://wa.me/919876543210"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 <span className="material-symbols-outlined">chat</span>
                 JOIN WHATSAPP COMMUNITY

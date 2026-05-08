@@ -13,11 +13,12 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <div className="font-headline-md text-headline-md text-on-primary">{siteName}</div>
           <p className="opacity-70 max-w-sm font-body-md text-body-md">Learn · Chant · Experience Divinity. Preserving sacred sounds for generations to come.</p>
-          <div className="flex gap-4 mt-2">
+          <div className="flex gap-2 mt-2">
             {footerSocialLinks.map((link) => (
               <Link
                 key={link.href}
-                className="text-on-primary opacity-70 hover:opacity-100 transition-all duration-300"
+                aria-label={link.label}
+                className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg text-on-primary opacity-70 hover:opacity-100 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed"
                 href={link.href}
               >
                 <span className="material-symbols-outlined">{link.icon}</span>
@@ -31,7 +32,7 @@ export default function Footer() {
             {footerQuickLinks.map((link) => (
               <Link
                 key={link.href}
-                className="font-body-md text-body-md text-on-primary opacity-70 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300"
+                className="font-body-md text-body-md text-on-primary opacity-70 hover:opacity-100 hover:text-secondary-fixed transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed rounded-sm"
                 href={link.href}
               >
                 {link.label}
@@ -41,14 +42,14 @@ export default function Footer() {
           <div className="flex flex-col gap-2">
             <h5 className="font-label-sm uppercase mb-2 text-secondary-fixed">Contact Us</h5>
             <Link
-              className="font-body-md text-body-md text-on-primary opacity-70 flex items-center gap-2 hover:opacity-100 transition-all duration-300"
+              className="font-body-md text-body-md text-on-primary opacity-70 flex items-center gap-2 hover:opacity-100 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed rounded-sm"
               href={footerContact.phoneHref}
             >
               <span className="material-symbols-outlined text-sm">call</span>
               {footerContact.phoneLabel}
             </Link>
             <Link
-              className="font-body-md text-body-md text-on-primary opacity-70 flex items-center gap-2 hover:opacity-100 transition-all duration-300"
+              className="font-body-md text-body-md text-on-primary opacity-70 flex items-center gap-2 hover:opacity-100 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed rounded-sm"
               href={footerContact.emailHref}
             >
               <span className="material-symbols-outlined text-sm">mail</span>

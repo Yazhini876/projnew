@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 
 export default function Page() {
   return (
@@ -27,9 +26,9 @@ export default function Page() {
 <div className="aspect-video w-full relative group bg-inverse-surface rounded-lg overflow-hidden">
 <img alt="Video Placeholder" className="w-full h-full object-cover opacity-60" data-alt="A serene, high-definition cinematic still capturing the glowing ambiance of a traditional temple altar during evening prayer. Warm flickering oil lamps illuminate a golden idol of Vishnu, surrounded by fresh lotus flowers and incense smoke. The atmosphere is deeply spiritual and peaceful, with soft golden and lilac light casting gentle shadows across the sacred space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaqUQdw7817MuMvQ-4GtnJIGhLhBwjk1d8MzmuDVFiYMbQtHTIz4L-U0C1Po4ruiqh5gy30pIpeeBzeJOzyr0nqnZdBzPljbpRXV1A-dirjuEYMslAO-3TFaceiViWWtkptlF6QLZdFqU8Yu2m3zM0ocWi7mUChiUYSBqnK8F3-PMZRd7-Qj2q-lYv3nqAmg0QcoFLyhyGlTjibdhgocM-gLJdnDzbzSIaSs6RT7BmwyH7OPhdNh-Q5tVLgU0E19-rICyBna-Tpdcc"/>
 <div className="absolute inset-0 flex items-center justify-center">
-<button className="w-20 h-20 bg-secondary-fixed rounded-full flex items-center justify-center text-on-secondary-fixed hover:scale-110 transition-transform shadow-lg group">
-<span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "\'FILL\' 1" }}>play_arrow</span>
-</button>
+<span className="w-20 h-20 bg-secondary-fixed/60 rounded-full flex items-center justify-center text-on-secondary-fixed select-none">
+<span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+</span>
 </div>
 <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-black/40 backdrop-blur-md p-4 rounded-lg">
 <div className="flex items-center gap-3">
@@ -60,20 +59,20 @@ export default function Page() {
 <div className="bg-surface-container-highest p-stack-md rounded-xl shadow-sm border border-outline-variant">
 <h3 className="font-label-sm text-primary uppercase tracking-widest mb-stack-sm">Study Resources</h3>
 <div className="space-y-3">
-<button className="w-full flex items-center justify-between p-4 bg-secondary-fixed text-on-secondary-fixed rounded-lg font-label-sm hover:brightness-105 transition-all group shadow-sm">
+<span className="w-full flex items-center justify-between p-4 bg-secondary-fixed/50 text-on-secondary-fixed/70 rounded-lg font-label-sm select-none">
 <div className="flex items-center gap-3">
 <span className="material-symbols-outlined">menu_book</span>
 <span>VIEW PDF LYRICS</span>
 </div>
-<span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">open_in_new</span>
-</button>
-<button className="w-full flex items-center justify-between p-4 border-2 border-secondary text-secondary rounded-lg font-label-sm hover:bg-secondary/10 transition-all group">
+<span className="px-2 py-0.5 rounded-full bg-surface-container-high text-[11px] uppercase tracking-wider">Coming Soon</span>
+</span>
+<span className="w-full flex items-center justify-between p-4 border-2 border-secondary/30 text-secondary/50 rounded-lg font-label-sm select-none">
 <div className="flex items-center gap-3">
 <span className="material-symbols-outlined">download</span>
 <span>DOWNLOAD PDF</span>
 </div>
-<span className="material-symbols-outlined">file_download</span>
-</button>
+<span className="px-2 py-0.5 rounded-full bg-surface-container-high text-[11px] uppercase tracking-wider">Coming Soon</span>
+</span>
 </div>
 </div>
 {/*  Details Bento  */}
@@ -114,9 +113,9 @@ export default function Page() {
 </div>
 <h4 className="font-headline-md text-[20px] mb-2">Mastering Sahasranamam</h4>
 <p className="text-sm opacity-80 mb-4">Join our weekend intensive class for correct pronunciation and meaning.</p>
-<button className="text-secondary-fixed font-label-sm flex items-center gap-2 hover:underline">
+<Link className="text-secondary-fixed font-label-sm flex items-center gap-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-fixed rounded-sm" href="/join">
                             RESERVE A SEAT <span className="material-symbols-outlined">arrow_forward</span>
-</button>
+</Link>
 </div>
 </div>
 </div>
@@ -128,14 +127,13 @@ export default function Page() {
 <h2 className="font-headline-lg text-headline-lg text-primary">Related Shlokas</h2>
 <p className="text-on-surface-variant font-body-md">Continue your spiritual journey with these similar recitations</p>
 </div>
-<a className="text-secondary font-label-sm border-b border-secondary pb-1 hover:text-secondary-container transition-colors" href="#">VIEW ALL SHLOKAS</a>
+<Link className="text-secondary font-label-sm border-b border-secondary pb-1 hover:text-secondary-container transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm" href="/library">VIEW ALL SHLOKAS</Link>
 </div>
 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter">
 {/*  Related Item 1  */}
-<div className="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant hover:shadow-lg transition-all">
+<div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
 <div className="aspect-video relative">
-<img alt="Lalita Sahasranamam" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A detailed macro photograph of traditional copper temple bells hanging from an ornate wooden beam, softly blurred in the background are colorful silk garlands and the warm glow of oil lamps. The lighting is low-key and intimate, emphasizing the rich textures and devotional atmosphere of a sacred Indian sanctuary. The color palette features deep copper tones, rich reds, and warm ambers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpl-CSSIN7R1O2RyqHfsS0I1T6xqbxQnA-PgsogPTW8IBDR6ttNNZC2S7uDYBnGqHWf5-SMKnqq0VoBqH6hoJsS_jFuvC2x18jVjtuglgbtyR12UaRqAXHwUksiEpxAFglzWvfsVP-AJ4r9XQs6GVgq4Bnrdgp03FRR__jMxRl076u35km4IEd1rK4yQwRAQfbVjhAXXwGyHFWjl2f7ZdGBL0zTIkPgvxqRIfbqcF7YYZndbxJgRi9-xx2lmvNJkGB6PsBkAQEbmyH"/>
-<div className="absolute bottom-2 right-2 bg-black/60 text-white text-[12px] px-2 py-1 rounded">20:15</div>
+<img alt="Lalita Sahasranamam" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpl-CSSIN7R1O2RyqHfsS0I1T6xqbxQnA-PgsogPTW8IBDR6ttNNZC2S7uDYBnGqHWf5-SMKnqq0VoBqH6hoJsS_jFuvC2x18jVjtuglgbtyR12UaRqAXHwUksiEpxAFglzWvfsVP-AJ4r9XQs6GVgq4Bnrdgp03FRR__jMxRl076u35km4IEd1rK4yQwRAQfbVjhAXXwGyHFWjl2f7ZdGBL0zTIkPgvxqRIfbqcF7YYZndbxJgRi9-xx2lmvNJkGB6PsBkAQEbmyH"/>
 </div>
 <div className="p-4">
 <h5 className="font-headline-md text-[18px] mb-1">Lalita Sahasranamam</h5>
@@ -143,10 +141,9 @@ export default function Page() {
 </div>
 </div>
 {/*  Related Item 2  */}
-<div className="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant hover:shadow-lg transition-all">
+<div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
 <div className="aspect-video relative">
-<img alt="Shiva Mahimna Stotram" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An artistic digital representation of Lord Shiva's silhouette in deep meditation atop Mount Kailash, surrounded by swirling cosmic mists and a bright crescent moon. The scene is rendered in serene shades of cool indigo and soft lilac, with bright stars illuminating the night sky. The mood is one of infinite silence and primordial power, following a minimalist and elegant spiritual aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2h96rSJHK_zSO1pI_Tx9bP2PlTYwfJ8AlF6A6jSZWAt2FHXz4HlxqPmTFXdODuSHU_9LTHGt7ZrzNaE3s8MwgAIVjVArfqB4QHn4pCEQREgoB12lQMVxo9qzjBptYotrfTNgJ4uG4D5jNuKTLZASAZ4tNlEDUqRX6r_fMsxW1IzdgmxY1TZt9VbCYEHzCiEE6zcXCoEjd1l3kY0Q1MAbLMftCfaU-lWdqWV65MWm3ao8m8o_5zWRizE6loNX7Mh65VRNlNdNxZC6a"/>
-<div className="absolute bottom-2 right-2 bg-black/60 text-white text-[12px] px-2 py-1 rounded">15:30</div>
+<img alt="Shiva Mahimna Stotram" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2h96rSJHK_zSO1pI_Tx9bP2PlTYwfJ8AlF6A6jSZWAt2FHXz4HlxqPmTFXdODuSHU_9LTHGt7ZrzNaE3s8MwgAIVjVArfqB4QHn4pCEQREgoB12lQMVxo9qzjBptYotrfTNgJ4uG4D5jNuKTLZASAZ4tNlEDUqRX6r_fMsxW1IzdgmxY1TZt9VbCYEHzCiEE6zcXCoEjd1l3kY0Q1MAbLMftCfaU-lWdqWV65MWm3ao8m8o_5zWRizE6loNX7Mh65VRNlNdNxZC6a"/>
 </div>
 <div className="p-4">
 <h5 className="font-headline-md text-[18px] mb-1">Shiva Mahimna Stotram</h5>
@@ -154,10 +151,9 @@ export default function Page() {
 </div>
 </div>
 {/*  Related Item 3  */}
-<div className="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant hover:shadow-lg transition-all">
+<div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
 <div className="aspect-video relative">
-<img alt="Aditya Hridaya" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A breathtaking sunrise scene over a calm river where a figure is offering water (Arghya) to the rising sun. The light is a brilliant, warm orange and gold, reflecting perfectly off the rippling water surface. The composition is clean and focused, capturing a moment of deep reverence and morning ritual. The palette is dominated by golden yellows and soft peaches against a clearing sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJE_OLQHfob18mvjZqGfVMlzx0PvvEa428aeNeCDHvH3C4C_gGebGOpnsgZ7Jis8dX1JHNJ-jZpZGZTZRj_dx0K8dS3qleMhLChudKNonmG6KcljLjjEVpPrTBs4cFuPrRXLpF0n0AIpeIpv4KUwtJFyEwPD87K2yG9b8bBuOMu2LJ4kGheucwE2oM4zKoTZHhPltPX_aWv8ChXR6nNuMYQt4bUhD1iscAxD2p_AwmZTQ4bfFi-en5XVKnGhKTQak2rp3tYDJTOPZ9"/>
-<div className="absolute bottom-2 right-2 bg-black/60 text-white text-[12px] px-2 py-1 rounded">12:45</div>
+<img alt="Aditya Hridaya" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJE_OLQHfob18mvjZqGfVMlzx0PvvEa428aeNeCDHvH3C4C_gGebGOpnsgZ7Jis8dX1JHNJ-jZpZGZTZRj_dx0K8dS3qleMhLChudKNonmG6KcljLjjEVpPrTBs4cFuPrRXLpF0n0AIpeIpv4KUwtJFyEwPD87K2yG9b8bBuOMu2LJ4kGheucwE2oM4zKoTZHhPltPX_aWv8ChXR6nNuMYQt4bUhD1iscAxD2p_AwmZTQ4bfFi-en5XVKnGhKTQak2rp3tYDJTOPZ9"/>
 </div>
 <div className="p-4">
 <h5 className="font-headline-md text-[18px] mb-1">Aditya Hridayam</h5>
@@ -165,10 +161,9 @@ export default function Page() {
 </div>
 </div>
 {/*  Related Item 4  */}
-<div className="group bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant hover:shadow-lg transition-all">
+<div className="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant">
 <div className="aspect-video relative">
-<img alt="Hanuman Chalisa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A close-up artistic rendering of a saffron-colored flag with the symbol of Om waving against a clear, bright blue morning sky. The sunlight filters through the fabric, giving it a translucent, ethereal glow. The image is vibrant yet simple, representing strength and devotion. The color scheme is a stark contrast between bright orange and deep azure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCqBKeBG3hygbgmTzJj-wVT7A4i7tmQzEm5Pt-RkdQhQ8X68jZoxGqMf4Q6elwafCMm699YoIozkFlalaXJ9ApM8wg0vd4UUZcKzohzEA65I8TqEU73dUQnj3q_zot__uSy7aDCGf6ui38rBZUba_UARDXW_76KdJOzjQ5uFPHmLkCKVvP29Og6ZeE7Tivmnkj5ZrVh8v_q9yromgqQ-2bWvkhAbpnLBqVbwdzFCvYbQ10nhzF38DNL643tTNjdnfBBeqiMp_GJN4R"/>
-<div className="absolute bottom-2 right-2 bg-black/60 text-white text-[12px] px-2 py-1 rounded">08:20</div>
+<img alt="Hanuman Chalisa" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCqBKeBG3hygbgmTzJj-wVT7A4i7tmQzEm5Pt-RkdQhQ8X68jZoxGqMf4Q6elwafCMm699YoIozkFlalaXJ9ApM8wg0vd4UUZcKzohzEA65I8TqEU73dUQnj3q_zot__uSy7aDCGf6ui38rBZUba_UARDXW_76KdJOzjQ5uFPHmLkCKVvP29Og6ZeE7Tivmnkj5ZrVh8v_q9yromgqQ-2bWvkhAbpnLBqVbwdzFCvYbQ10nhzF38DNL643tTNjdnfBBeqiMp_GJN4R"/>
 </div>
 <div className="p-4">
 <h5 className="font-headline-md text-[18px] mb-1">Hanuman Chalisa</h5>
