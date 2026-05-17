@@ -31,7 +31,7 @@
 
 ## Current Repo Reality
 
-- The repository currently has no auth implementation, no database layer, no API routes, and no R2 integration yet.
+- The repository now has a basic admin dashboard (`/admin`), a Supabase database integration (`src/lib/supabase.ts`), and Cloudflare R2 integration (`src/lib/r2.ts`). Authentication for `/admin` is handled via JWT.
 - The route structure still uses `/library` instead of the newer desired `/shlokas` naming.
 - Live routes currently implemented:
   - `/`
@@ -80,7 +80,7 @@
 - Forms still do not submit to a backend; they now have client-side validation and success feedback but no actual email/API delivery.
 - Library search/filter UI is still presentational only (inputs disabled, chips non-interactive).
 - Real YouTube embeds are not implemented yet.
-- R2-backed PDF links are not implemented yet.
+- R2-backed PDF links are not integrated into the frontend UI yet, though the upload backend exists.
 - Several library entries still intentionally show `Coming Soon` and do not have detail pages yet.
 
 ## Verification Status
@@ -105,7 +105,7 @@
 1. Decide whether to rename `/library` to `/shlokas` now or after content solidifies.
 2. Implement real form handling for `/join` and `/contact`.
 3. Replace mock media panels with real YouTube embeds.
-4. Add R2 integration for Narayaneeyam and future shloka PDFs.
+4. Integrate the newly added R2 logic into the frontend shloka detail pages to download uploaded PDFs/Audio.
 5. Expand the content model so more shlokas have dedicated detail pages instead of `Coming Soon`.
 
 ## UI/UX Audit Patch Summary

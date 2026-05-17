@@ -5,31 +5,35 @@ export default function Page() {
     <>
       {/*  Hero Section  */}
       
-<section className="relative min-h-[520px] md:min-h-[720px] lg:min-h-[870px] flex items-center pt-20">
+<section className="relative min-h-screen flex items-center pt-20">
 <div className="absolute inset-0 z-0">
-<img className="w-full h-full object-cover" data-alt="A serene temple sanctuary during the golden hour with warm sunlight filtering through intricate stone carvings and flickering oil lamps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYuuvtLt2e5jSN_owNPUPSwWKc6kwEWsuIouLPK0UsPwm-uQer0UjwXpxC93bM2jbriRodA7USt7CRxaC1Mzy-y0gMTTbWe1Mr-Jw4tH-PbFUmE1W2roAiyULJRGOliqgEwybomnzGESKQUUqUfoyn98oqL2J9NRk4yI_mvnnQoicoNYhVB7g_nC1nExR5huZlKL5lfuy1Oaz0pyv4E3Rhtwlg7gKYQDOcJHl1xytmUj7LaubACjbXw5KO0LjjZ-LvPP9aC39Sjon0" />
+<img className="w-full h-full object-cover" alt="Temple" src="/images/home_hero.png" />
 <div className="absolute inset-0 hero-gradient"></div>
 </div>
-<div className="relative z-10 max-w-container-max mx-auto px-gutter w-full">
+<div className="relative z-10 max-w-container-max mx-auto px-gutter w-full pb-16">
 <div className="max-w-2xl text-on-primary">
-<h1 className="font-display-xl text-display-xl mb-stack-sm">Experience the Power of Shlokas</h1>
-<p className="font-body-lg text-body-lg mb-stack-lg opacity-90 leading-relaxed">
+<h1 className="font-display-xl text-display-xl mb-stack-sm drop-shadow-lg">Experience the Power of Shlokas</h1>
+<p className="font-body-lg text-body-lg mb-stack-lg opacity-90 leading-relaxed drop-shadow-md">
                     Ancient wisdom. Divine energy. Timeless peace. Join us in learning, chanting, and living the beauty of Sanskrit and Tamil stotras through structured digital guidance.
                 </p>
 <div className="flex flex-wrap gap-stack-sm">
-<Link className="bg-secondary-fixed text-on-secondary-fixed px-6 py-3 md:px-10 md:py-4 rounded-full font-label-sm hover:brightness-110 transition-all inline-block text-center" href="/library">
+<Link className="bg-secondary-fixed text-on-secondary-fixed px-6 py-3 md:px-10 md:py-4 rounded-full font-label-sm hover:brightness-110 transition-all inline-block text-center shadow-lg" href="/library">
                         LEARN SHLOKAS
 </Link>
-<span className="inline-flex items-center gap-2 border border-secondary-fixed/40 text-secondary-fixed/70 px-6 py-3 md:px-10 md:py-4 rounded-full font-label-sm select-none">
+<span className="inline-flex items-center gap-2 border border-secondary-fixed/40 text-secondary-fixed/90 px-6 py-3 md:px-10 md:py-4 rounded-full font-label-sm select-none bg-black/30 backdrop-blur-sm">
 <span className="material-symbols-outlined">play_circle</span>
                         WATCH VIDEOS — Coming Soon
                     </span>
 </div>
 </div>
 </div>
+<div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center animate-bounce text-on-primary opacity-80">
+  <span className="text-sm font-label-sm uppercase tracking-widest mb-2">Scroll</span>
+  <span className="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
 </section>
 {/*  Quick Access / Featured Cards  */}
-<section className="py-section-padding bg-background relative z-20 -mt-16">
+<section className="py-section-padding bg-background relative z-20">
 <div className="max-w-container-max mx-auto px-gutter">
 <div className="grid grid-cols-1 md:grid-cols-4 gap-gutter">
 {/*  Card 1  */}
@@ -136,51 +140,56 @@ export default function Page() {
 <div className="max-w-container-max mx-auto px-gutter">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
 {/*  Latest Videos Section (8 columns)  */}
-<div className="lg:col-span-8">
-<div className="flex justify-between items-center mb-stack-md">
-<h2 className="font-headline-lg text-headline-lg">Latest Videos</h2>
-<span className="text-outline font-label-sm">Coming Soon</span>
-</div>
-<div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-{/*  Video Card  */}
-<div className="group">
-<div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-<img className="w-full aspect-video object-cover" alt="Ganesha Pancharatnam thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_SZapl-l9A8bz8XexefjNVfsHypFhKFQYHvEwDFlMld1nv01enOcKkP4OPPh4v-iSpgRgc2yTJcOWVWoe2DE7BG8LEzc37BskKMJsJjM340leFx-Ogs_QzzBO5Dtvj8Igch3lZShBwz09kfYKepFoiwqWMrBCqsYOvkidV6gbbyzmnWj2GNLrmcs7XZYUaYGFd6D89z25jjMboXXIwrWW_3SXetfUyjzUyI4zt9olaQcJ9iBCy5E6UO_LzYXs33nvH9kENqtlSuQ9" />
-<div className="absolute inset-0 flex items-center justify-center bg-black/30">
-<div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary">
-<span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-</div>
-</div>
-<div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">10:45</div>
-</div>
-<h4 className="font-body-md font-semibold">Ganesha Pancharatnam</h4>
-</div>
-<div className="group">
-<div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-<img className="w-full aspect-video object-cover" alt="Shiva Mahima Stotram thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi0vQq-XcKeY-Vxjd26wZuf3E0NkF25LTyXrta95Wh1Ljkdg4I0wM15lEOYe49OYgOEGpx4rIyMS4LMHUYXfZiZxbzrAfcm2z8Wx-7Pkcildj9euPKnxNn6OM2TswJCLDlDKBX_GvXdqMHMSTQGfH83lQDTyUl8bJ1MTA_p_V-SqI8Q-3M9-0ThnAkP-HR26SP0QyH0p_5uo0F3x9OpJIMjmgBxSoA1vZ7oga7Tzr-Rp8tu2TcDcFm7XgX_F4kGDBiyXHk0TR6wSVV" />
-<div className="absolute inset-0 flex items-center justify-center bg-black/30">
-<div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary">
-<span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-</div>
-</div>
-<div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">15:30</div>
-</div>
-<h4 className="font-body-md font-semibold">Shiva Mahima Stotram</h4>
-</div>
-<div className="group">
-<div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-<img className="w-full aspect-video object-cover" alt="Lalitha Sahasranamam thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1_1hjOdOW4KszqmR-3lZ83jv4C67PiY9COXEICtFJ7LX7dWUumeVIFFte3djO_fQ_fH9zGzqXBTkF1VESj6uKVgzhYlQbCXT23W9Bb0GM6QEFdbijjZb5S968Q3WCPaUEx-lezr-dB9cSXJsTs0du1PJGTZ1Thac94vXnaJanJdPsXHEkXdDsf1MiFHgrHOUxI-bIxgT4W_7xdlQ5i3n4N0fP3q6TpCVtOWu8thB6GRiwg8B7gyai6Hsc-lGUzmbP6brRwlqze_jR" />
-<div className="absolute inset-0 flex items-center justify-center bg-black/30">
-<div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary">
-<span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-</div>
-</div>
-<div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">20:15</div>
-</div>
-<h4 className="font-body-md font-semibold">Lalitha Sahasranamam</h4>
-</div>
-</div>
-</div>
+            <div className="lg:col-span-8">
+              <div className="flex justify-between items-center mb-stack-md">
+                <h2 className="font-headline-lg text-headline-lg">Latest Videos</h2>
+                <a href="https://www.youtube.com/@stotradhwani" target="_blank" rel="noopener noreferrer" className="text-secondary-fixed hover:text-secondary transition-colors font-label-sm flex items-center gap-1">
+                  View Channel
+                  <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                </a>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                {/*  Video Card 1 */}
+                <a href="https://www.youtube.com/watch?v=1zkJIaaWagM" target="_blank" rel="noopener noreferrer" className="group block">
+                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
+                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 41 thumbnail" src="https://img.youtube.com/vi/1zkJIaaWagM/maxresdefault.jpg" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
+                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">5:18</div>
+                  </div>
+                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 41</h4>
+                </a>
+                {/*  Video Card 2 */}
+                <a href="https://www.youtube.com/watch?v=HXDMCRkAEIw" target="_blank" rel="noopener noreferrer" className="group block">
+                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
+                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 40 thumbnail" src="https://img.youtube.com/vi/HXDMCRkAEIw/maxresdefault.jpg" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
+                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">3:12</div>
+                  </div>
+                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 40</h4>
+                </a>
+                {/*  Video Card 3 */}
+                <a href="https://www.youtube.com/watch?v=s5HZ4bJA4y4" target="_blank" rel="noopener noreferrer" className="group block">
+                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
+                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 39 thumbnail" src="https://img.youtube.com/vi/s5HZ4bJA4y4/maxresdefault.jpg" />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
+                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">3:37</div>
+                  </div>
+                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 39</h4>
+                </a>
+              </div>
+            </div>
 {/*  Announcements Section (4 columns)  */}
 <div className="lg:col-span-4">
 <div className="flex justify-between items-center mb-stack-md">
@@ -238,7 +247,7 @@ export default function Page() {
 </div>
 <div className="md:w-1/2 relative">
 <div className="rounded-2xl overflow-hidden sacred-glow border-8 border-white">
-<img className="w-full aspect-[4/3] object-cover" data-alt="A soulful group learning session in a sun-drenched traditional hall with wooden columns and warm earthen flooring. A teacher in traditional attire is guiding students in shloka recitation. The lighting is golden and soft, capturing the peaceful intellectual clarity and professional yet sacred atmosphere of the learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1PHKKm78P70s209954xAY05Ik3PLIKMOGeK5zxgHU3LX-117fBCJIIn_HXWFHKIiKLauXkqG-hpXOlkBqzznqzroIE1phlM9wma86fCwh7dXA0ddh4KvMZdiSiWTH8XpXqg_b66-r5iU20bNxs5-lpRvBpMaJB7XMCEXEK0iAtk1m1bKCAb64tECC8K3o72M6ShOtnC97SBjOv-0T9ei-6jtOFYlGJ8fxZAYF47rPFb7onMaP3n-bC1iHg3fNZyORo89QlkJelKIj" />
+<img className="w-full aspect-[4/3] object-cover" data-alt="A soulful group learning session in a sun-drenched traditional hall with wooden columns and warm earthen flooring. A teacher in traditional attire is guiding students in shloka recitation. The lighting is golden and soft, capturing the peaceful intellectual clarity and professional yet sacred atmosphere of the learning environment." src="/images/aboutus_hero.png" />
 </div>
 </div>
 </div>

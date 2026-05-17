@@ -34,7 +34,7 @@ export default function Page() {
 
   return (
     <main className="min-h-screen">
-      <section className="pt-stack-lg pb-stack-md px-gutter text-center bg-surface-container-low">
+      <section className="pt-32 pb-stack-md px-gutter text-center bg-surface-container-low">
         <div className="max-w-container-max mx-auto">
           <h1 className="font-display-xl text-display-xl text-primary mb-4">Connect With Us</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">

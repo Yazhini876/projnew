@@ -3,12 +3,12 @@ import Link from "next/link";
 export default function AboutPage() {
   return (
     <>
-      <section className="relative min-h-[400px] md:h-[614px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-inverse-surface/40 z-10" />
         <img
           alt="Temple courtyard background"
           className="absolute inset-0 w-full h-full object-cover"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkEJ4-iBVrpBemXxcln9HlcpkKawIkaAj6IhdUh34MES0F-lH-xaZalgUfNP5hrfnxSFARcHI4BzuWyUYpAZgbNDde-BAR6aSqVRk2EkkE5QFw4dEkUpjA8JoLwoxUhXEcCyAuLEulFU0_ixGmVgogukqyazgvfNHL-THX15YaV_XS2pSTrK1Is1Sdlc-slhu-7o-rmd8TC909RMtsptWvZ6Bya71xU0cbQtuBeQ271YbJwyv72axI4o1-ppUB7UlS-NT_UJZQZlcP"
+          src="/images/aboutus_hero.png"
         />
         <div className="relative z-20 text-center px-gutter">
           <h1 className="font-display-xl text-display-xl text-on-primary mb-stack-sm text-shadow-sm">
@@ -18,6 +18,10 @@ export default function AboutPage() {
             Bridging ancient Sanskrit traditions and modern digital accessibility through
             simple public learning experiences.
           </p>
+        </div>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center animate-bounce text-on-primary opacity-80">
+          <span className="text-sm font-label-sm uppercase tracking-widest mb-2">Scroll</span>
+          <span className="material-symbols-outlined">keyboard_arrow_down</span>
         </div>
       </section>
 

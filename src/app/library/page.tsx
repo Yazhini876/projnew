@@ -12,25 +12,26 @@ const categories = [
 export default function LibraryPage() {
   return (
     <>
-      <section className="relative bg-inverse-surface py-section-padding overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
+      <section className="relative min-h-screen flex items-center justify-center bg-inverse-surface py-section-padding overflow-hidden">
+        <div className="absolute inset-0 z-0">
           <img
             alt="Sacred Sanskrit calligraphy background"
             className="w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1wgIs5qLdJcFthb0ylEESZC0RQiYn5BtzR70p7jo_Yw1ei3FR1DJtQbcbI6Y_9AjwV6_9s5H82DExRf46y0Xx76IUiMaWEcW4qWF4t5ooI-LNjgxqdx2wDye5zGU4a4Kn0tQkxX2dIWfyqbbOBN0CSgnm5sMVDVsKoXd2owJPQEYRzBkqw20q_Y_YZi5DnAmPDgyl_mFiw7C7QsT5IUltoX1Dwt01BaKEs_YUiAZy7UaXNwmWYD0dSPdai_gW3KAk1JHpG1dYmxQg"
+            src="/images/library_hero.png"
           />
+          <div className="absolute inset-0 bg-black/60"></div>
         </div>
         <div className="relative z-10 max-w-container-max mx-auto px-gutter text-center">
-          <h1 className="font-display-xl text-display-xl text-on-primary mb-stack-sm">
+          <h1 className="font-display-xl text-display-xl text-on-primary mb-stack-sm drop-shadow-lg">
             Shloka Library
           </h1>
-          <p className="font-body-lg text-body-lg text-on-primary opacity-80 mb-stack-lg max-w-2xl mx-auto">
+          <p className="font-body-lg text-body-lg text-on-primary opacity-90 mb-stack-lg max-w-2xl mx-auto drop-shadow-md">
             Explore guided recitation material, devotional texts, and chapter-wise
             study journeys built for regular practice.
           </p>
           <div className="max-w-xl mx-auto relative">
             <input
-              className="w-full bg-surface-container-lowest border-none rounded-full py-4 px-12 text-on-surface shadow-xl focus-visible:ring-2 focus-visible:ring-secondary-fixed transition-all placeholder:text-outline"
+              className="w-full bg-surface-container-lowest/90 backdrop-blur-sm border-none rounded-full py-4 px-12 text-on-surface shadow-2xl focus-visible:ring-2 focus-visible:ring-secondary-fixed transition-all placeholder:text-outline"
               placeholder="Search shlokas (coming soon)..."
               type="text"
               readOnly
@@ -42,9 +43,13 @@ export default function LibraryPage() {
               Preview
             </span>
           </div>
-          <p className="mt-4 text-sm text-on-primary/60 max-w-md mx-auto">
+          <p className="mt-4 text-sm text-on-primary/80 max-w-md mx-auto shadow-sm">
             Search and filtering are being built. Browse the catalog below or visit the available detail pages directly.
           </p>
+        </div>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center animate-bounce text-on-primary opacity-80">
+          <span className="text-sm font-label-sm uppercase tracking-widest mb-2">Scroll</span>
+          <span className="material-symbols-outlined">keyboard_arrow_down</span>
         </div>
       </section>
 
