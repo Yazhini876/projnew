@@ -1,6 +1,14 @@
 import Link from "next/link";
+import { getAnnouncements, getVideos } from "@/lib/data/api";
 
-export default function Page() {
+function getYouTubeId(url: string) {
+  const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([^&]{11})/);
+  return match ? match[1] : null;
+}
+
+export default async function Page() {
+  const announcements = await getAnnouncements();
+  const videos = await getVideos();
   return (
     <>
       {/*  Hero Section  */}
@@ -149,45 +157,26 @@ export default function Page() {
                 </a>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-                {/*  Video Card 1 */}
-                <a href="https://www.youtube.com/watch?v=1zkJIaaWagM" target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 41 thumbnail" src="https://img.youtube.com/vi/1zkJIaaWagM/maxresdefault.jpg" />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
-                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
-                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">5:18</div>
-                  </div>
-                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 41</h4>
-                </a>
-                {/*  Video Card 2 */}
-                <a href="https://www.youtube.com/watch?v=HXDMCRkAEIw" target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 40 thumbnail" src="https://img.youtube.com/vi/HXDMCRkAEIw/maxresdefault.jpg" />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
-                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
-                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">3:12</div>
-                  </div>
-                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 40</h4>
-                </a>
-                {/*  Video Card 3 */}
-                <a href="https://www.youtube.com/watch?v=s5HZ4bJA4y4" target="_blank" rel="noopener noreferrer" className="group block">
-                  <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
-                    <img className="w-full aspect-video object-cover" alt="DEVI NARAYANEEYAM - DASAKAM 39 thumbnail" src="https://img.youtube.com/vi/s5HZ4bJA4y4/maxresdefault.jpg" />
-                    <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
-                      <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
-                        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
-                      </div>
-                    </div>
-                    <div className="absolute bottom-2 right-2 bg-black/70 text-white text-[12px] px-2 py-0.5 rounded">3:37</div>
-                  </div>
-                  <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">DEVI NARAYANEEYAM - DASAKAM 39</h4>
-                </a>
+                {videos.length > 0 ? (
+                  videos.slice(0, 3).map((video) => {
+                    const videoId = getYouTubeId(video.youtube_url);
+                    return (
+                      <a key={video.id} href={video.youtube_url} target="_blank" rel="noopener noreferrer" className="group block">
+                        <div className="relative rounded-xl overflow-hidden mb-3 sacred-glow">
+                          <img className="w-full aspect-video object-cover" alt={`${video.title} thumbnail`} src={videoId ? `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg` : "/images/home_hero.png"} />
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/40 transition-colors">
+                            <div className="w-12 h-12 bg-white/90 rounded-full flex items-center justify-center text-secondary transform group-hover:scale-110 transition-transform">
+                              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>play_arrow</span>
+                            </div>
+                          </div>
+                        </div>
+                        <h4 className="font-body-md font-semibold group-hover:text-secondary transition-colors">{video.title}</h4>
+                      </a>
+                    );
+                  })
+                ) : (
+                  <p className="text-on-surface-variant col-span-full">No videos available at the moment.</p>
+                )}
               </div>
             </div>
 {/*  Announcements Section (4 columns)  */}
@@ -196,34 +185,22 @@ export default function Page() {
 <h2 className="font-headline-lg text-headline-lg">Announcements</h2>
 </div>
 <div className="space-y-4">
-{/*  Announcement Card  */}
-<div className="p-4 bg-surface-container-high rounded-xl border-l-4 border-secondary sacred-glow">
-<div className="flex gap-4">
-<span className="material-symbols-outlined text-secondary">calendar_month</span>
-<div>
-<h4 className="font-body-md font-bold text-on-background">New Batch: Vishnu Sahasranamam</h4>
-<p className="text-body-md text-on-surface-variant text-sm mt-1">Starts on 15 June 2024 | Saturdays 7:00 PM IST</p>
-</div>
-</div>
-</div>
-<div className="p-4 bg-surface-container-high rounded-xl border-l-4 border-secondary/50 sacred-glow">
-<div className="flex gap-4">
-<span className="material-symbols-outlined text-secondary">campaign</span>
-<div>
-<h4 className="font-body-md font-bold text-on-background">Hanuman Chalisa Parayanam</h4>
-<p className="text-body-md text-on-surface-variant text-sm mt-1">Every Tuesday | 6:30 AM IST (Group Chanting)</p>
-</div>
-</div>
-</div>
-<div className="p-4 bg-surface-container-high rounded-xl border-l-4 border-secondary/20 sacred-glow">
-<div className="flex gap-4">
-<span className="material-symbols-outlined text-secondary">group_work</span>
-<div>
-<h4 className="font-body-md font-bold text-on-background">Monthly Spiritual Get-together</h4>
-<p className="text-body-md text-on-surface-variant text-sm mt-1">23 June 2024 | 4:00 PM IST | Chennai</p>
-</div>
-</div>
-</div>
+{announcements.length > 0 ? (
+  announcements.map((announcement) => (
+    <div key={announcement.id} className="p-4 bg-surface-container-high rounded-xl border-l-4 border-secondary sacred-glow">
+      <div className="flex gap-4">
+        <span className="material-symbols-outlined text-secondary">campaign</span>
+        <div>
+          <h4 className="font-body-md font-bold text-on-background">{announcement.title}</h4>
+          <p className="text-body-md text-on-surface-variant text-sm mt-1 whitespace-pre-line">{announcement.summary}</p>
+          <p className="text-xs text-on-surface-variant opacity-60 mt-2">{new Date(announcement.created_at).toLocaleDateString()}</p>
+        </div>
+      </div>
+    </div>
+  ))
+) : (
+  <p className="text-on-surface-variant">No announcements at the moment.</p>
+)}
 </div>
 </div>
 </div>

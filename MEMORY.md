@@ -32,6 +32,7 @@
 ## Current Repo Reality
 
 - The repository now has a basic admin dashboard (`/admin`), a Supabase database integration (`src/lib/supabase.ts`), and Cloudflare R2 integration (`src/lib/r2.ts`). Authentication for `/admin` is handled via JWT.
+- The `shlokas` table has been flattened and updated in Supabase to serve dynamic content for the library, including video URLs and metadata. Admin can now add shlokas directly via the dashboard.
 - The route structure still uses `/library` instead of the newer desired `/shlokas` naming.
 - Live routes currently implemented:
   - `/`
@@ -79,7 +80,6 @@
 
 - Forms still do not submit to a backend; they now have client-side validation and success feedback but no actual email/API delivery.
 - Library search/filter UI is still presentational only (inputs disabled, chips non-interactive).
-- Real YouTube embeds are not implemented yet.
 - R2-backed PDF links are not integrated into the frontend UI yet, though the upload backend exists.
 - Several library entries still intentionally show `Coming Soon` and do not have detail pages yet.
 
@@ -127,5 +127,23 @@ Key changes:
 
 ## Last Updated
 
-- Updated after UI/UX audit patch: mobile navigation, honest UI for dead affordances, form validation, accessibility improvements, and responsive typography/spacing.
-- Updated after runtime hardening: default `dev` and `build` scripts now cap Node memory and use webpack to reduce RAM spikes on reruns.
+- Updated after Supabase/R2 Environment and Type Fixes:
+  - Configured `.env.local` using actual Supabase credentials.
+  - Hardened client initialization in `src/lib/supabase.ts` and `src/lib/r2.ts` by using a Proxy pattern.
+  - Removed insecure fake values/placeholders from admin login and upload routes.
+  - Resolved TypeScript type-checking errors on the Narayaneeyam library page.
+- Updated after runtime hardening: default `dev` and `build` scripts now cap Node memory and use webpack.
+- Updated after Excel seeding pipeline fix:
+  - Root cause: YouTube URLs in the Excel file are stored as **hyperlinks** (`.l.Target`), not cell text ("▶ Watch"). Old seed script read cell text and inserted nothing useful.
+  - `scripts/seed-supabase.ts` completely rewritten: extracts hyperlinks, uses `fileURLToPath(import.meta.url)` for ESM-safe `__dirname`, resolves `.env.local` relative to project root.
+  - `tsconfig.scripts.json` added: Node16 module resolution for scripts (separate from app's bundler config).
+  - `package.json`: added `"seed"` script → `tsx --tsconfig tsconfig.scripts.json scripts/seed-supabase.ts`.
+  - `supabase-schema.sql`: added explicit `INSERT` RLS policy so anon key can seed without service-role key.
+  - **Action required**: Run SQL schema in Supabase dashboard, then `npm run seed`.
+- Updated after videos Excel seeding script setup:
+  - `scripts/seed.ts` rewritten to match user requirements. It reads `stotradhwani_videos.xlsx` and inserts into the `videos` table.
+  - Implemented auto-detection of the header row and fuzzy, case-insensitive, space/hyphen-tolerant header mapping.
+  - Extracts YouTube hyperlinks (`cell.l.Target`) and handles missing/invalid values row-by-row.
+  - Inserts are executed sequentially row-by-row with try/catch blocks so one failure doesn't halt the pipeline.
+  - **Database Note**: The Supabase `videos` table currently lacks `subcategory` and `sub_subcategory` columns. The user must run the provided SQL commands to add these columns and grant privileges before executing the seed script.
+

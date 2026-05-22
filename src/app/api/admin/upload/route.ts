@@ -23,7 +23,10 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const uniqueName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
     const key = `${folder}/${uniqueName}`;
-    const bucketName = process.env.R2_BUCKET_NAME || "stotradhwani-assets";
+    const bucketName = process.env.R2_BUCKET_NAME;
+    if (!bucketName) {
+      return NextResponse.json({ error: "R2_BUCKET_NAME is not configured on the server" }, { status: 500 });
+    }
 
     const command = new PutObjectCommand({
       Bucket: bucketName,
@@ -34,7 +37,10 @@ export async function POST(request: Request) {
 
     await r2Client.send(command);
 
-    const publicUrlBase = process.env.NEXT_PUBLIC_R2_PUBLIC_URL || `https://pub-placeholder.r2.dev`;
+    const publicUrlBase = process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
+    if (!publicUrlBase) {
+      return NextResponse.json({ error: "NEXT_PUBLIC_R2_PUBLIC_URL is not configured on the server" }, { status: 500 });
+    }
     const fileUrl = `${publicUrlBase}/${key}`;
 
     return NextResponse.json({ success: true, url: fileUrl });

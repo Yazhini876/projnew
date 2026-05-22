@@ -1,43 +1,53 @@
 -- Announcements Table
-CREATE TABLE announcements (
+CREATE TABLE IF NOT EXISTS announcements (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     title TEXT NOT NULL,
     summary TEXT,
-    event_date TIMESTAMP WITH TIME ZONE,
-    type TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Shlokas Table
-CREATE TABLE shlokas (
+-- Videos Table
+CREATE TABLE IF NOT EXISTS videos (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    slug TEXT UNIQUE NOT NULL,
     title TEXT NOT NULL,
-    summary TEXT,
-    cover_image_url TEXT,
-    meta_label TEXT,
-    has_sub_shlokas BOOLEAN DEFAULT FALSE,
+    youtube_url TEXT NOT NULL,
+    category TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Shloka Sections (for sub-shlokas like Dasakams)
-CREATE TABLE shloka_sections (
+-- PDF Resources Table
+CREATE TABLE IF NOT EXISTS pdf_resources (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    shloka_id UUID REFERENCES shlokas(id) ON DELETE CASCADE,
-    title TEXT NOT NULL, -- E.g. "Dasakam 1", "Main"
-    order_index INTEGER DEFAULT 0,
+    title TEXT NOT NULL,
+    pdf_url TEXT NOT NULL,
+    category TEXT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Shloka Assets (PDF, Audio, Images per section)
-CREATE TABLE shloka_assets (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    section_id UUID REFERENCES shloka_sections(id) ON DELETE CASCADE,
-    asset_type TEXT NOT NULL, -- 'pdf', 'audio', 'image'
-    file_url TEXT NOT NULL,
-    title TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+-- Main shlokas/categories table
+DROP TABLE IF EXISTS shloka_assets CASCADE;
+DROP TABLE IF EXISTS shloka_sections CASCADE;
+DROP TABLE IF EXISTS shlokas CASCADE;
+
+CREATE TABLE IF NOT EXISTS shlokas (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  category TEXT NOT NULL,           -- e.g. "Narayaneeyam"
+  subcategory TEXT,                  -- e.g. "Dasakams"
+  sub_subcategory TEXT,              -- e.g. "Dasakam 1"
+  video_title TEXT NOT NULL,
+  youtube_url TEXT NOT NULL,
+  youtube_id TEXT,                   -- just the video ID, e.g. "dQw4w9WgXcQ"
+  pdf_url TEXT,                      -- optional R2 URL
+  sort_order INTEGER DEFAULT 0,
+  is_published BOOLEAN DEFAULT true,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Example Insert:
--- INSERT INTO announcements (title, summary, type, event_date) VALUES ('New Batch: Vishnu Sahasranamam', 'Starts on 15 June', 'batch', '2024-06-15T19:00:00Z');
+-- Enable RLS
+ALTER TABLE shlokas ENABLE ROW LEVEL SECURITY;
+-- Public can read published rows
+CREATE POLICY "Public read"  ON shlokas FOR SELECT USING (is_published = true);
+-- Allow inserts from anon key (no auth in this project)
+CREATE POLICY "Allow inserts" ON shlokas FOR INSERT WITH CHECK (true);
+-- Admin can update/delete
+CREATE POLICY "Admin write"  ON shlokas FOR ALL USING (true);

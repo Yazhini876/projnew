@@ -4,7 +4,10 @@ import { signToken } from "@/lib/auth";
 export async function POST(request: Request) {
   try {
     const { password } = await request.json();
-    const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword) {
+      return NextResponse.json({ error: "ADMIN_PASSWORD is not configured on the server" }, { status: 500 });
+    }
 
     if (password === adminPassword) {
       const token = signToken({ role: "admin" });
